@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d12">
+  <title>DEFORT IPA — مركز التطبيقات</title>
+  <meta name="description" content="واجهة DEFORT IPA لإدارة وعرض روابط تثبيت تطبيقات iOS.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="DEFORT IPA">
+      <span class="brand-mark">D</span>
+      <span>DEFORT <small>IPA</small></span>
+    </a>
+    <nav><a href="#apps">التطبيقات</a><a href="#add">إضافة تطبيق</a><a href="#about">عن المشروع</a></nav>
+    <span class="status"><i></i> STATIC STORE</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span></span> IOS APP CENTER</div>
+      <h1>كل تطبيقاتك،<br><em>في مكان واحد.</em></h1>
+      <p>واجهة أنيقة لعرض تطبيقات iPhone وروابط تثبيتها. أضف بيانات تطبيقك ورابط Manifest مستضافاً على خدمة تدعم HTTPS.</p>
+      <a class="primary-btn" href="#apps">استكشف التطبيقات <b>↙</b></a>
+      <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+      <div class="hero-glow"></div>
+    </section>
+
+    <section class="stats">
+      <div><strong id="appCount">0</strong><span>تطبيقات معروضة</span></div>
+      <div><strong>iOS</strong><span>المنصة</span></div>
+      <div><strong>OTA</strong><span>طريقة التثبيت المدعومة</span></div>
+    </section>
+
+    <section id="apps" class="section">
+      <div class="section-heading">
+        <div><div class="eyebrow">LIBRARY</div><h2>التطبيقات</h2></div>
+        <span class="muted">روابط التثبيت المتاحة</span>
+      </div>
+      <div id="appGrid" class="app-grid">
+        <div class="empty-state"><span>✦</span><h3>مكتبتك تبدأ من هنا</h3><p>أضف تطبيقاً من النموذج أدناه، أو عدّل قائمة التطبيقات في ملف <code>app-data.js</code>.</p></div>
+      </div>
+    </section>
+
+    <section id="add" class="section add-section">
+      <div class="section-heading">
+        <div><div class="eyebrow">ADD TO LIBRARY</div><h2>إضافة تطبيق</h2></div>
+        <span class="pill">معاينة محلية</span>
+      </div>
+      <div class="notice"><b>تنبيه مهم:</b> GitHub Pages يستضيف ملفات ثابتة فقط. هذه الصفحة لا توقّع IPA ولا تحفظ الملفات المرفوعة على الإنترنت. لا ترفع شهادة P12 أو كلمة مرورها هنا.</div>
+      <form id="appForm" class="form-card">
+        <label>اسم التطبيق<input id="appName" required maxlength="60" placeholder="مثال: My App"></label>
+        <div class="form-row">
+          <label>الإصدار<input id="appVersion" maxlength="20" placeholder="1.0.0"></label>
+          <label>حجم التطبيق<input id="appSize" maxlength="20" placeholder="مثال: 120 MB"></label>
+        </div>
+        <label>رابط ملف Manifest بصيغة PLIST<input id="manifestUrl" type="url" placeholder="https://example.com/app.plist"></label>
+        <label>رابط الأيقونة (اختياري)<input id="appIcon" type="url" placeholder="https://example.com/icon.png"></label>
+        <label>ملف IPA للمعاينة فقط<input id="ipaFile" type="file" accept=".ipa,application/octet-stream"></label>
+        <p class="field-help">اختيار ملف IPA هنا لا يرفعه ولا يوقّعه؛ يُستخدم فقط لإظهار اسم الملف على جهازك.</p>
+        <button class="primary-btn submit-btn" type="submit">إضافة إلى المعاينة <b>＋</b></button>
+        <p id="formMessage" class="form-message" role="status"></p>
+      </form>
+    </section>
+
+    <section id="about" class="section about">
+      <div class="eyebrow">ABOUT DEFORT</div>
+      <h2>واجهة ثابتة،<br><em>بلا خادم خلفي.</em></h2>
+      <p>يمكن نشر هذا المشروع مجاناً عبر GitHub Pages. لكي يعمل التثبيت عبر OTA، يجب أن يكون التطبيق موقّعاً بشكل صحيح وأن يكون ملف Manifest وملف IPA متاحين عبر HTTPS ومتوافقين مع أجهزة التثبيت.</p>
+    </section>
+  </main>
+
+  <footer><span>© <span id="year"></span> DEFORT IPA</span><span>DESIGNED FOR iOS</span></footer>
+  <script src="app-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
